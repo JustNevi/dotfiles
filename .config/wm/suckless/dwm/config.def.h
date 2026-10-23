@@ -84,7 +84,7 @@ static const Layout layouts[] = {
 #define STATUSBAR "dwmblocks"
 
 /* commands */
-#define LOCAL_ENV_BIN "~/.local/bin/env"
+#define LOCAL_WM_BIN "~/.local/bin/wm"
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", "monospace:size=10", "-nb", "#222222", "-nf", "#bbbbbb", "-sb", "#005577", "-sf", "#eeeeee", NULL };
 static const char *termcmd[]  = { "st", NULL };
@@ -127,15 +127,16 @@ static const Key keys[] = {
 	TAGKEYS(                        XK_8,                      7)
 	TAGKEYS(                        XK_9,                      8)
 	{ MODKEY|ShiftMask,             XK_q,      quit,           {0} },
-	{ 0,XF86XK_AudioMute,			spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-volume mute toggle") },
-	{ 0,XF86XK_AudioLowerVolume,	spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-volume dic") },
-	{ 0,XF86XK_AudioRaiseVolume,	spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-volume inc") },
-	{ 0,XF86XK_AudioMicMute,		spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-microphone mute toggle") },
-	{ ShiftMask,XF86XK_AudioLowerVolume,		spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-microphone dic") },
-	{ ShiftMask,XF86XK_AudioRaiseVolume,		spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-microphone inc") },
-	{ 0,XF86XK_MonBrightnessDown,	spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-brightness dic") },
-	{ 0,XF86XK_MonBrightnessUp,		spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-brightness inc") },
-	{ ShiftMask,	XK_Alt_L,		spawn,           SHCMD(LOCAL_ENV_BIN "/hotkeys/hk-keyboard") },
+	{ 0,XF86XK_AudioMute,			spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-volume mute toggle") },
+	{ 0,XF86XK_AudioLowerVolume,	spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-volume dic") },
+	{ 0,XF86XK_AudioRaiseVolume,	spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-volume inc") },
+	{ 0,XF86XK_AudioMicMute,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-microphone mute toggle") },
+	{ ShiftMask,XF86XK_AudioLowerVolume,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-microphone dic") },
+	{ ShiftMask,XF86XK_AudioRaiseVolume,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-microphone inc") },
+	{ 0,XF86XK_MonBrightnessDown,	spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-brightness dic") },
+	{ 0,XF86XK_MonBrightnessUp,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-brightness inc") },
+	{ ShiftMask,	XK_Alt_L,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-keyboard") },
+	{ ControlMask,  XK_Print,       spawn,           SHCMD("screenshot-select-clip") },
 };
 
 /* button definitions */
