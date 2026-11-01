@@ -7,7 +7,11 @@ LAYOUTS=$(setxkbmap -query | awk '/^layout:/ {print $2}')
 FIRST="${LAYOUTS%%,*}"
 REST="${LAYOUTS#*,}"
 
-LAYOUTS=$REST,$FIRST
+if [ "$LAYOUTS" = "$REST" ]; then
+	LAYOUTS=$XKB_LANG
+else
+	LAYOUTS=$REST,$FIRST
+fi
 
 setxkbmap -layout $LAYOUTS
 echo $LAYOUTS
