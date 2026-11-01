@@ -520,6 +520,7 @@ static const XResPref resources[] = {
 	{ "st.bellvolume",         INTEGER, &bellvolume },
 	{ "st.tabspaces",          INTEGER, &tabspaces },
 	{ "st.borderpx",           INTEGER, &borderpx },
+	{ "st.alpha",              FLOAT,   &alpha },
 	{ "st.cwscale",            FLOAT,   &cwscale },
 	{ "st.chscale",            FLOAT,   &chscale },
 };
