@@ -9,22 +9,24 @@ echo "$ICON$DATE"
 
 # ===BUTTONS===
 case $BUTTON in
-	1)  notify-send "$(date)" ;;
+	1)  notify-send "$(date)" & ;;
 	3)
-		TODAY=$(date +%e | tr -d ' ')
+		(
+			TODAY=$(date +%e | tr -d ' ')
 
-		CAL_BG=$(xrdb -query | awk '/dunst\.normal\.background/ {print $2}')
-		CAL_FG=$(xrdb -query | awk '/dunst\.normal\.foreground/ {print $2}')
+			CAL_BG=$(xrdb -query | awk '/dunst\.normal\.background/ {print $2}')
+			CAL_FG=$(xrdb -query | awk '/dunst\.normal\.foreground/ {print $2}')
 
-		CAL_BG="${CAL_BG:-#000000}"
-		CAL_FG="${CAL_FG:-#FFFFFF}"
+			CAL_BG="${CAL_BG:-#000000}"
+			CAL_FG="${CAL_FG:-#FFFFFF}"
 
-        SPAN_START="<span background='$CAL_FG' foreground='$CAL_BG'>"
-        STYLE="<i><b>${TODAY}<\/b><\/i>"
-        SPAN_END="<\/span>"
+			SPAN_START="<span background='$CAL_FG' foreground='$CAL_BG'>"
+			STYLE="<i><b>${TODAY}<\/b><\/i>"
+			SPAN_END="<\/span>"
 
-        CAL_TEXT=$(cal | sed -E "s/\b${TODAY}\b/${SPAN_START}${STYLE}${SPAN_END}/g")
+			CAL_TEXT=$(cal | sed -E "s/\b${TODAY}\b/${SPAN_START}${STYLE}${SPAN_END}/g")
 
-		notify-send "" "$CAL_TEXT"
+			notify-send "" "$CAL_TEXT"
+		) &
 		;;
 esac
