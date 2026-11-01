@@ -8,7 +8,7 @@ alias ll="ls -alF"
 
 alias neofetch="neofetch --ascii ~/.config/neofetch/logos/void"
 alias cmatrix="cmatrix -C red"
-alias wallpaper="~/.local/wm/wallpaper"
+alias wallpaper="~/.local/bin/wm/wallpaper"
 alias cbonsai="cbonsai -li"
 
 runbg() {
