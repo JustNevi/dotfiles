@@ -1,0 +1,4 @@
+#!/bin/sh
+setxkbmap us
+slock
+setxkbmap -layout $XKB_LANG
