@@ -24,7 +24,7 @@ case $BUTTON in
 			STYLE="<i><b>${TODAY}<\/b><\/i>"
 			SPAN_END="<\/span>"
 
-			CAL_TEXT=$(cal | sed -E "s/\b${TODAY}\b/${SPAN_START}${STYLE}${SPAN_END}/g")
+			CAL_TEXT=$(cal -m | sed -E "s/\b${TODAY}\b/${SPAN_START}${STYLE}${SPAN_END}/g")
 
 			notify-send "" "$CAL_TEXT"
 		) &
