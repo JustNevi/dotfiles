@@ -721,6 +721,15 @@ execsh(char *cmd, char **args)
 	signal(SIGTERM, SIG_DFL);
 	signal(SIGALRM, SIG_DFL);
 
+	{
+		/* st blocks SIGUSR1 for its xresources reload; don't pass that on */
+		sigset_t usr1;
+
+		sigemptyset(&usr1);
+		sigaddset(&usr1, SIGUSR1);
+		sigprocmask(SIG_UNBLOCK, &usr1, NULL);
+	}
+
 	execvp(prog, args);
 	_exit(1);
 }

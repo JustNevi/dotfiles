@@ -208,6 +208,8 @@ static void usage(void);
 
 static void xresload(const XResPref *);
 static void xresupdate(void);
+static void xresreload(void);
+static void xresreloadsig(int);
 
 static void (*handler[LASTEvent])(XEvent *) = {
 	[KeyPress] = kpress,
@@ -241,6 +243,9 @@ static XWindow xw;
 static XSelection xsel;
 static TermWindow win;
 static XrmDatabase xrdb;
+/* Set by the SIGUSR1 handler; the reload itself runs in the main loop */
+static volatile sig_atomic_t xresreloadpending;
+static sigset_t origsigmask; /* signal mask with SIGUSR1 unblocked */
 
 /* Font Ring Cache */
 enum {
@@ -2112,6 +2117,16 @@ run(void)
 	cresize(w, h);
 
 	for (timeout = -1, drawing = 0, lastblink = (struct timespec){0};;) {
+		/*
+		 * SIGUSR1 is blocked everywhere except inside pselect(), so the
+		 * reload never interrupts Xlib/malloc and several signals in a
+		 * row just collapse into one reload.
+		 */
+		if (xresreloadpending) {
+			xresreloadpending = 0;
+			xresreload();
+		}
+
 		FD_ZERO(&rfd);
 		FD_SET(ttyfd, &rfd);
 		FD_SET(xfd, &rfd);
@@ -2123,7 +2138,7 @@ run(void)
 		seltv.tv_nsec = 1E6 * (timeout - 1E3 * seltv.tv_sec);
 		tv = timeout >= 0 ? &seltv : NULL;
 
-		if (pselect(MAX(xfd, ttyfd)+1, &rfd, NULL, NULL, tv, NULL) < 0) {
+		if (pselect(MAX(xfd, ttyfd)+1, &rfd, NULL, NULL, tv, &origsigmask) < 0) {
 			if (errno == EINTR)
 				continue;
 			die("select failed: %s\n", strerror(errno));
@@ -2215,26 +2230,37 @@ xresupdate(void)
 	Display *display;
 	char *resm;
 	const XResPref *p;
+	XrmDatabase newdb;
 
 	display = XOpenDisplay(NULL);
 	if (!display)
 		return;
 
 	resm = XResourceManagerString(display);
-	if (resm) {
-		if (xrdb)
-			XrmDestroyDatabase(xrdb);
-		xrdb = XrmGetStringDatabase(resm);
-		if (xrdb) {
-			for (p = resources; p < resources + LEN(resources); ++p)
-				xresload(p);
-		}
+	if (resm && (newdb = XrmGetStringDatabase(resm))) {
+		/*
+		 * The old database is intentionally not destroyed: STRING
+		 * resources (colorname[], font, and usedfont which copies the
+		 * font pointer) point into it, and a key missing from the new
+		 * database would otherwise be left dangling. It costs a few KB
+		 * per reload.
+		 */
+		xrdb = newdb;
+		for (p = resources; p < resources + LEN(resources); ++p)
+			xresload(p);
 	}
 	XCloseDisplay(display);
 }
 
 void
-xresreload(int signum) {
+xresreloadsig(int signum)
+{
+	xresreloadpending = 1;
+}
+
+void
+xresreload(void)
+{
 	xresupdate();
 	xloadcols();
 	cresize(0, 0);
@@ -2321,7 +2347,21 @@ run:
 	XSetLocaleModifiers("");
 	XrmInitialize();
 	xresupdate();
-	signal(SIGUSR1, xresreload);
+	{
+		/*
+		 * Keep SIGUSR1 blocked; run() unblocks it only while waiting in
+		 * pselect(). The shell child unblocks it again in execsh().
+		 */
+		struct sigaction sa = { .sa_handler = xresreloadsig };
+		sigset_t usr1;
+
+		sigemptyset(&sa.sa_mask);
+		sigemptyset(&usr1);
+		sigaddset(&usr1, SIGUSR1);
+		sigprocmask(SIG_BLOCK, &usr1, &origsigmask);
+		sigdelset(&origsigmask, SIGUSR1);
+		sigaction(SIGUSR1, &sa, NULL);
+	}
 	cols = MAX(cols, 1);
 	rows = MAX(rows, 1);
 	tnew(cols, rows);
