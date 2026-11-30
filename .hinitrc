@@ -1,4 +1,3 @@
-# Make ENV for this
 setxkbmap -layout us,ua
 # ~/.Xresources -> ~/.local/share/themes/current/.Xresources
 xrdb ~/.Xresources
