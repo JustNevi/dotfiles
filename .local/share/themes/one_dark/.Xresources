@@ -23,8 +23,8 @@
 ! 900 #011C32  800 #013050  700 #034670  600 #015F98
 ! 500 #297AB6  400 #5099D3  300 #83B7E3  200 #BBD8F2
 
-!! Suckless
-! Dwm
+! Suckless
+!! Dwm
 dwm.font:                         Hack Nerd Font Mono:size=15
 dwm.dmenufont:                    Hack Nerd Font Mono:size=15
 dwm.background:                   #272E3B
@@ -40,19 +40,19 @@ dwm.gappoh:                       0
 dwm.gappov:                       0
 dwm.resizehints:                  0
 
-! St
+!! St
 st.alpha:                         0.8
 st.font:                          Hack Nerd Font Mono:size=15
 
-! Slock
+!! Slock
 slock.background:                 #1F2228
 slock.init:                       #272E3B
 slock.input:                      #015F98
 slock.failed:                     #F58A90
 slock.caps:                       #E6BD77
 
-!! Programs
-! Sxiv
+! Programs
+!! Sxiv
 Nsxiv.window.background:          #1F2228
 Nsxiv.window.foreground:          #AAB1BE
 Nsxiv.bar.font:                   Hack
