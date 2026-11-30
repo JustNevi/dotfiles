@@ -136,7 +136,10 @@ static const Key keys[] = {
 	{ 0,XF86XK_MonBrightnessDown,	spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-brightness dic") },
 	{ 0,XF86XK_MonBrightnessUp,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-brightness inc") },
 	{ ShiftMask,	XK_Alt_L,		spawn,           SHCMD(LOCAL_WM_BIN "/hotkeys/hk-keyboard") },
-	{ ControlMask,  XK_Print,       spawn,           SHCMD("screenshot-select-clip") },
+    { MODKEY|ShiftMask,             XK_t,      spawn,SHCMD(LOCAL_WM_BIN "/select-theme") },
+	{ MODKEY,                       XK_w,      spawn,          SHCMD(LOCAL_WM_BIN "/wallpaper -n") },
+	{ MODKEY|ShiftMask,             XK_w,      spawn,          SHCMD(LOCAL_WM_BIN "/select-wallpaper") },
+
 };
 
 /* button definitions */
