@@ -9,4 +9,6 @@ fi
 
 PATH="$PATH:~/.local/bin"
 
+alias ls='ls --color=auto'
 PS1='[\u@\h \W]\$ '
+[ -f ~/.bash_colors ] && . ~/.bash_colors
