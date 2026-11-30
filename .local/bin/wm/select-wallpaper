@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pick a wallpaper from the current theme: mark it with `m`, then quit with `q`
+DIR=$(readlink -f "$HOME/.local/share/themes/current/wallpapers") || exit 1
+
+IMAGE=$("$HOME/.local/bin/wm/list_images" "$DIR" | sort | nsxiv -t -i -o | head -n 1)
+[ -z "$IMAGE" ] && exit 0
+
+exec "$HOME/.local/bin/wm/wallpaper" -s "$IMAGE"

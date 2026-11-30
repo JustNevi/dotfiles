@@ -1,69 +1,75 @@
 #!/bin/bash
+# Set a wallpaper from the current theme's wallpapers/ folder.
+# The choice is remembered per theme in ~/.cache/wallpaper/<theme>.
+#
+#   wallpaper          next (same as -n)
+#   wallpaper -n | -p  next / previous
+#   wallpaper -r       random
+#   wallpaper -i N     N-th image (1-based, sorted by name)
+#   wallpaper -s FILE  this file
+#   wallpaper -l       load the remembered one (init.* or first image if none)
 
-LOCAL_BIN="$HOME/.local/bin/wm"
-CACHE_DIR="$HOME/.cache"
-CACHE_FILE_NAME="wallpaper_index"
-CACHE_FILE=$CACHE_DIR/$CACHE_FILE_NAME
+THEME_DIR=$(readlink -f "$HOME/.local/share/themes/current") || exit 1
+WALLPAPERS_DIR="$THEME_DIR/wallpapers"
+STATE_DIR="$HOME/.cache/wallpaper"
+STATE_FILE="$STATE_DIR/$(basename "$THEME_DIR")"
 
-WALLPAPERS_DIR=$HOME/.local/share/wallpapers
-
-set_indexed_image(){
-	IMAGE_PATH="$($LOCAL_BIN/indexed_image $WALLPAPERS_DIR $INDEX)" 
-}
-
-set_next_image(){
-	if [ -f $CACHE_FILE ]; then
-		INDEX=$(cat $CACHE_FILE)
-	else
-		INDEX=1
-	fi
-	
-	# Check is number
-	if ! [[ $INDEX =~ ^[0-9]+$ ]]; then
-		INDEX=1
-	fi
-
-	((INDEX+=1))
-	NUMBER_IMAGES=$($LOCAL_BIN/list_images $WALLPAPERS_DIR | wc -l)
-
-	if ((INDEX>NUMBER_IMAGES)); then
-		INDEX=1
-	fi
-	
-	echo "$INDEX" > $CACHE_FILE
-
-	set_indexed_image
-}
-
-set_random_image(){
-	IMAGE_PATH="$($LOCAL_BIN/random_image $WALLPAPERS_DIR)" 
-}
-
-
-DEFAULT=true
-while getopts "nri:" OPTION; do
-	DEFAULT=false
-	case $OPTION in
-		n)
-			set_next_image
-			;;
-		r)
-			set_random_image
-			;;
-		i)
-			INDEX=$OPTARG
-			set_indexed_image
-			;;
-		*)
-			exit 1
-			;;
-	esac
-done
-
-if $DEFAULT; then
-	set_next_image
+mapfile -t IMAGES < <("$HOME/.local/bin/wm/list_images" "$WALLPAPERS_DIR" | sort)
+COUNT=${#IMAGES[@]}
+if ((COUNT == 0)); then
+	echo "wallpaper: no images in $WALLPAPERS_DIR" >&2
+	exit 1
 fi
 
+remembered() {
+	[ -f "$STATE_FILE" ] && [ -f "$(cat "$STATE_FILE")" ] && cat "$STATE_FILE"
+}
 
+index_of() {
+	local i
+	for i in "${!IMAGES[@]}"; do
+		[ "${IMAGES[$i]}" = "$1" ] && { echo "$i"; return; }
+	done
+	echo -1
+}
 
-xwallpaper --maximize "$IMAGE_PATH"
+step() {
+	local i
+	i=$(index_of "$(remembered)")
+	if ((i < 0)); then
+		((i = $1 > 0 ? -1 : 0))
+	fi
+	IMAGE_PATH=${IMAGES[$(( (i + $1 + COUNT) % COUNT ))]}
+}
+
+load() {
+	IMAGE_PATH=$(remembered) && return
+	IMAGE_PATH=$(printf '%s\n' "${IMAGES[@]}" | grep -m 1 '/init\.[^/]*$') && return
+	IMAGE_PATH=${IMAGES[0]}
+}
+
+case "$1" in
+	""|-n) step 1 ;;
+	-p) step -1 ;;
+	-r) IMAGE_PATH=${IMAGES[RANDOM % COUNT]} ;;
+	-i)
+		if ! [[ $2 =~ ^[0-9]+$ ]] || (($2 < 1 || $2 > COUNT)); then
+			echo "wallpaper: index must be 1..$COUNT" >&2
+			exit 1
+		fi
+		IMAGE_PATH=${IMAGES[$2 - 1]}
+		;;
+	-s)
+		IMAGE_PATH=$(readlink -f "$2")
+		[ -f "$IMAGE_PATH" ] || { echo "wallpaper: no such file: $2" >&2; exit 1; }
+		;;
+	-l) load ;;
+	*)
+		sed -n '2,10s/^# \{0,1\}//p' "$0" >&2
+		exit 1
+		;;
+esac
+
+xwallpaper --maximize "$IMAGE_PATH" || exit 1
+mkdir -p "$STATE_DIR"
+printf '%s\n' "$IMAGE_PATH" > "$STATE_FILE"
