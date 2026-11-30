@@ -1,0 +1,76 @@
+! ------- Template ---------
+! Background and Foreground 
+*background: #000000
+*foreground: #A8A8A8
+*cursorColor: #A8A8A8
+
+! Standard Colors
+*color0:  #000000
+*color1:  #bb0000
+*color2:  #00bb00
+*color3:  #bbbb00
+*color4:  #0000bb
+*color5:  #bb00bb
+*color6:  #00bbbb
+*color7:  #bbbbbb
+
+! Bright/Bold Colors
+*color8:  #555555
+*color9:  #ff5555
+*color10: #55ff55
+*color11: #ffff55
+*color12: #5555ff
+*color13: #ff55ff
+*color14: #55ffff
+*color15: #ffffff
+! ! --------------------------
+
+
+! Suckless Setup
+!! Dwm
+dwm.font:                         Hack Nerd Font Mono:size=15
+dwm.dmenufont:                    Hack Nerd Font Mono:size=15
+dwm.background:                   #000000
+dwm.foreground:                   #A8A8A8
+dwm.backgroundSel:                #555555
+dwm.foregroundSel:                #ffffff
+dwm.border:                       #555555
+dwm.borderSel:                    #bb0000
+dwm.borderpx:                     2
+dwm.gappih:                       5
+dwm.gappiv:                       5
+dwm.gappoh:                       0
+dwm.gappov:                       0
+dwm.resizehints:                  0
+
+!! St
+st.alpha:                         0.8
+st.font:                          Hack Nerd Font Mono:size=15
+
+!! Slock
+slock.background:                 black
+slock.init:                       #000000
+slock.input:                      #bb0000
+slock.failed:                     #ff5555
+slock.caps:                       #bbbb00
+
+! Programs
+!! Sxiv
+Nsxiv.window.background:          #000000
+Nsxiv.window.foreground:          #A8A8A8
+Nsxiv.bar.font:                   Hack
+
+!! Dunst
+dunst.font:                       Hack Nerd Font Mono 12
+dunst.frame_color:                #bb0000
+dunst.low.background:             #000000
+dunst.low.foreground:             #A8A8A8
+dunst.low.frame_color:            #555555
+
+dunst.normal.background:          #000000
+dunst.normal.foreground:          #ffffff
+dunst.normal.frame_color:         #bb0000
+
+dunst.critical.background:        #bb0000
+dunst.critical.foreground:        #ffffff
+dunst.critical.frame_color:       #ff5555

@@ -4,7 +4,7 @@ get_xresource_value() {
     pattern="$1"
     xrdb_input="$2"
 	
-	echo "$xrdb_input" | grep "dunst.$pattern" | cut -f 2
+	echo "$xrdb_input" | grep "^dunst\.$pattern:" | cut -f 2
 }
 
 if ! XRDB_DATA=$(xrdb -query 2>/dev/null); then

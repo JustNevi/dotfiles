@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pick a theme by its preview: mark it with `m`, then quit with `q`
+THEMES="$HOME/.local/share/themes"
+
+SELECTED_IMAGE=$("$THEMES/get_views.sh" | nsxiv -t -i -o | head -n 1)
+[ -z "$SELECTED_IMAGE" ] && exit 0
+
+exec "$THEMES/install.sh" "$(dirname "$SELECTED_IMAGE")"

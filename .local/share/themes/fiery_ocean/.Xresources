@@ -1,0 +1,73 @@
+! ! Fiery Ocean
+*background: #110908
+*foreground: #CAB0AE
+*cursorColor: #CAB0AE
+*color0:  #311B1B
+*color1:  #C9302D
+*color2:  #869A73
+*color3:  #E57F4F
+*color4:  #8B7EA5
+*color5:  #C4486D
+*color6:  #689695
+*color7:  #D7BDBC
+*color8:  #7D5858
+*color9:  #F45340
+*color10: #B1C69E
+*color11: #FCBF95
+*color12: #B7A9D2
+*color13: #EA93AE
+*color14: #9CCCCB
+*color15: #FCEAE8
+
+! ! Red ramp for dwm / dunst / slock accents, dark to light
+! red-900 #340907  red-800 #590A0B  red-700 #7C1213  red-600 #A21A1B
+! red-500 #C9302D  red-400 #F14E46  red-300 #F58C81  red-200 #F6C3BC
+
+!! Suckless
+! Dwm
+dwm.font:						Hack Nerd Font Mono:size=15
+dwm.dmenufont:					Hack Nerd Font Mono:size=15
+dwm.background:					#340907
+dwm.foreground:					#F58C81
+dwm.backgroundSel:				#7C1213
+dwm.foregroundSel:				#F6C3BC
+dwm.border:						#311B1B
+dwm.borderSel:					#C9302D
+dwm.borderpx:					2
+dwm.gappih:						5
+dwm.gappiv:						5
+dwm.gappoh:						0
+dwm.gappov:						0
+dwm.resizehints:				0
+
+! St
+st.alpha: 						0.8
+st.font: 						Hack Nerd Font Mono:size=15
+
+! Slock 
+slock.background: 				#110908
+slock.init:		 				#340907
+slock.input:	 				#A21A1B
+slock.failed:	 				#F14E46
+slock.caps:		 				#E57F4F
+
+!! Programs 
+! Sxiv
+Nsxiv.window.background: 	#110908
+Nsxiv.window.foreground:	#CAB0AE
+Nsxiv.bar.font: 				Hack
+
+!! Dunst
+dunst.font:						Hack Nerd Font Mono 12
+dunst.frame_color:				#C9302D
+dunst.low.background:			#110908
+dunst.low.foreground:			#CAB0AE
+dunst.low.frame_color:			#590A0B
+
+dunst.normal.background:		#340907
+dunst.normal.foreground:		#F6C3BC
+dunst.normal.frame_color:		#A21A1B
+
+dunst.critical.background:		#7C1213
+dunst.critical.foreground:		#FCEAE8
+dunst.critical.frame_color:		#F14E46

@@ -1,3 +1,5 @@
+# Make ENV for this
 setxkbmap -layout us,ua
-xrdb .Xresources
- ~/.local/bin/wm/wallpaper & 
+# ~/.Xresources -> ~/.local/share/themes/current/.Xresources
+xrdb ~/.Xresources
+~/.local/bin/wm/wallpaper -l &

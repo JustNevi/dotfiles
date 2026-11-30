@@ -1,0 +1,73 @@
+! ! Olive Garden Feast
+*background:                      #0D0E08
+*foreground:                      #D8D1BB
+*cursorColor:                     #D97328
+*color0:                          #212317
+*color1:                          #C45E3D
+*color2:                          #849D57
+*color3:                          #DAA24F
+*color4:                          #648E9B
+*color5:                          #B0727B
+*color6:                          #62988D
+*color7:                          #C1BEB0
+*color8:                          #626652
+*color9:                          #E67339
+*color10:                         #A1C670
+*color11:                         #F5CA7A
+*color12:                         #8CB5C6
+*color13:                         #DB99A2
+*color14:                         #93CBBF
+*color15:                         #F5EFD8
+
+! ! Accent ramp (hue 52), dark to light
+! 900 #2E1100  800 #4A2001  700 #693002  600 #8D4302
+! 500 #B45700  400 #D97328  300 #EA9C6D  200 #F7C9AE
+
+!! Suckless
+! Dwm
+dwm.font:                         Hack Nerd Font Mono:size=15
+dwm.dmenufont:                    Hack Nerd Font Mono:size=15
+dwm.background:                   #19190C
+dwm.foreground:                   #D8D1BB
+dwm.backgroundSel:                #693002
+dwm.foregroundSel:                #FAEBE3
+dwm.border:                       #212317
+dwm.borderSel:                    #B45700
+dwm.borderpx:                     2
+dwm.gappih:                       5
+dwm.gappiv:                       5
+dwm.gappoh:                       0
+dwm.gappov:                       0
+dwm.resizehints:                  0
+
+! St
+st.alpha:                         0.8
+st.font:                          Hack Nerd Font Mono:size=15
+
+! Slock
+slock.background:                 #0D0E08
+slock.init:                       #19190C
+slock.input:                      #8D4302
+slock.failed:                     #E67339
+slock.caps:                       #DAA24F
+
+!! Programs
+! Sxiv
+Nsxiv.window.background:          #0D0E08
+Nsxiv.window.foreground:          #D8D1BB
+Nsxiv.bar.font:                   Hack
+
+!! Dunst
+dunst.font:                       Hack Nerd Font Mono 12
+dunst.frame_color:                #B45700
+dunst.low.background:             #0D0E08
+dunst.low.foreground:             #C1BEB0
+dunst.low.frame_color:            #212317
+
+dunst.normal.background:          #19190C
+dunst.normal.foreground:          #D8D1BB
+dunst.normal.frame_color:         #B45700
+
+dunst.critical.background:        #6D1E00
+dunst.critical.foreground:        #F5EFD8
+dunst.critical.frame_color:       #E67339
