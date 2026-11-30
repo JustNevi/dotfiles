@@ -139,7 +139,7 @@ static const Key keys[] = {
     { MODKEY|ShiftMask,             XK_t,      spawn,SHCMD(LOCAL_WM_BIN "/select-theme") },
 	{ MODKEY,                       XK_w,      spawn,          SHCMD(LOCAL_WM_BIN "/wallpaper -n") },
 	{ MODKEY|ShiftMask,             XK_w,      spawn,          SHCMD(LOCAL_WM_BIN "/select-wallpaper") },
-
+	{ ControlMask,                  XK_Print,  spawn,          SHCMD("screenshot-select-clip") },
 };
 
 /* button definitions */
