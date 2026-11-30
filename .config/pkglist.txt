@@ -37,6 +37,7 @@ zathura
 zathura-pdf-poppler
 htop
 nsxiv
+maim
 
 cmatrix
 cbonsai
