@@ -9,7 +9,7 @@ xrdb .Xresources || exit 1
 ln -sfn "$PWD" "$THEMES/current"
 
 # Reload — each step independent, so one failure doesn't block the rest
-xdotool key super+F5 || true               # dwm (xresreload)
+pkill -USR1 -x dwm || true                 # dwm (SIGUSR1 -> xresreload)
 pkill -USR1 -x st || true                  # running st terminals
 pkill -USR1 -x nvim || true                # running nvim (Signal autocmd)
 rm -f "$HOME/.cache/nvim/xresources.lua"   # nvim cache, for the next start
