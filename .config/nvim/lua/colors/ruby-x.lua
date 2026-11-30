@@ -1,74 +1,43 @@
-local C = require('nvim-xresources.colors')
+-- ruby-x palette and lualine theme, built from ~/.Xresources by nvim-xresources.
+-- Keys: fg, bg, black, red, green, yellow, blue, magenta, cyan, white and their
+-- light_* variants (color0-15), see nvim-xresources/lua/nvim-xresources/colors.lua.
+local M = {}
 
-local X = {
-    foreground = C.fg,
-    background = C.bg,
-    color0 = C.black,
-    color1 = C.red,
-    color2 = C.green,
-    color3 = C.yellow,
-    color4 = C.blue,
-    color5 = C.magenta,
-    color6 = C.cyan,
-    color7 = C.white,
-    color8 = C.light_black,
-    color9 = C.light_red,
-    color10 = C.light_green,
-    color11 = C.light_yellow,
-    color12 = C.light_blue,
-    color13 = C.light_magenta,
-    color14 = C.light_cyan,
-    color15 = C.light_white,
-}
+function M.palette()
+  return require("nvim-xresources.colors")
+end
 
-local P = {
-    bg = X.background,
-    fg = X.foreground,
-    clr0 = X.color0,
-    clr1 = X.color1,
-    clr2 = X.color2,
-    clr3 = X.color3,
-    clr4 = X.color4,
-    clr5 = X.color5,
-    clr6 = X.color6,
-    clr7 = X.color7,
-    clr8 = X.color8,
-    clr9 = X.color9,
-    clr10 = X.color10,
-    clr11 = X.color11,
-    clr12 = X.color12,
-    clr13 = X.color13,
-    clr14 = X.color14,
-    clr15 = X.color15,
-}
+-- Passed to lualine as a function, so lualine rebuilds it on every ColorScheme
+function M.lualine()
+  local c = M.palette()
+  local function mode(color, text)
+    return {
+      a = { fg = text or c.bg, bg = color, gui = "bold" },
+      b = { fg = c.fg, bg = c.bg },
+      c = { fg = c.fg, bg = c.bg },
+    }
+  end
+  local dim = { fg = c.light_black, bg = c.bg }
+  return {
+    normal = mode(c.green),
+    insert = mode(c.red),
+    visual = mode(c.blue),
+    replace = mode(c.magenta, c.fg), -- magenta is too dark for dark text
+    command = mode(c.yellow),
+    inactive = { a = dim, b = dim, c = dim },
+  }
+end
 
+-- Re-read the X resources and re-apply ruby-x (after a theme switch).
+-- nvim-xresources caches colors in its modules and in stdpath("cache"), and
+-- its cache check compares mtimes, which a symlinked ~/.Xresources defeats.
+function M.reload()
+  os.remove(vim.fn.stdpath("cache") .. "/xresources.lua")
+  package.loaded["nvim-xresources.colors"] = nil
+  package.loaded["nvim-xresources.theme"] = nil
+  if vim.g.colors_name == "ruby-x" then
+    vim.cmd.colorscheme("ruby-x")
+  end
+end
 
-lualine = {
-  normal = {
-	 a = { bg = P.clr2, fg = P.bg, gui = "bold" },
-	 b = { bg = P.bg, fg = P.fg },
-	 c = { bg = P.bg, fg = P.fg },
-  },
-  insert = {
-	 a = { bg = P.clr1, fg = P.bg, gui = "bold" },
-	 b = { bg = P.bg, fg = P.fg },
-	 c = { bg = P.bg, fg = P.fg },
-  },
-  visual = {
-	 a = { bg = P.clr4, fg = P.bg, gui = "bold" },
-	 b = { bg = P.bg, fg = P.fg },
-	 c = { bg = P.bg, fg = P.fg },
-  },
-  replace = {
-	 a = { bg = P.clr5, fg = P.bg, gui = "bold" },
-	 b = { bg = P.bg, fg = P.fg },
-	 c = { bg = P.bg, fg = P.fg },
-  },
-  inactive = {
-	 a = { bg = P.clr5, fg = P.bg, gui = "bold" },
-	 b = { bg = P.bg, fg = P.fg },
-	 c = { bg = P.bg, fg = P.fg },
-  },
-}
-
-return { palette = P, lualine = lualine }
+return M

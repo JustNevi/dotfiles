@@ -1,9 +1,2 @@
-vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
-
+-- bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
-require("core")
-
--- Themes
-vim.cmd("colorscheme ruby-x")
---vim.cmd("colorscheme transparent")
